@@ -20,7 +20,7 @@ classifiers = [
 ]
 dependencies = [
     "omegaconf>=2.0",
-    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git",
+    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@main",
 ]
 
 [project.urls]
