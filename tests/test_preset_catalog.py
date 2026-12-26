@@ -1,3 +1,4 @@
+import importlib
 import sys
 from dataclasses import dataclass, replace
 from enum import Enum
@@ -51,7 +52,8 @@ def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         _ = path.write_text(text, encoding="utf-8")
-    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(sys, "path", [str(tmp_path), *sys.path])
+    importlib.invalidate_caches()
     monkeypatch.delitem(sys.modules, PACKAGE, raising=False)
     return root
 
