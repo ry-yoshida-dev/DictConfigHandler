@@ -20,14 +20,11 @@ classifiers = [
 ]
 dependencies = [
     "omegaconf>=2.0",
-    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git",
+    "dataclass-initializer>=0.2",
 ]
 
 [project.urls]
 Repository = "https://github.com/ry-yoshida-dev/DictConfigHandler"
-
-[tool.hatch.metadata]
-allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dictconfig_handler"]
@@ -42,6 +39,16 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
+# Packages of the owner's own index carry no upload time, so the cooldown would hide them.
+exclude-newer-package = { dataclass-initializer = false }
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+explicit = true
+
+[tool.uv.sources]
+dataclass-initializer = { index = "ry-yoshida-dev" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
