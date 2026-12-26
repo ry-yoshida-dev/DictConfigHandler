@@ -33,7 +33,7 @@ class DictConfigHandler:
         cls_ : type[T]
             The target dataclass type.
         key : str
-            The dot-notation key path (e.g., ``"model.params"``).
+            The dot-notation key path (e.g., ``"model.params"``). An empty key is the whole config.
         is_empty_allowed : bool
             If True, a missing key builds the instance from the dataclass defaults only.
 
