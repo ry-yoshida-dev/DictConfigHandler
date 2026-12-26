@@ -10,6 +10,9 @@ resolution-markers = [
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+dataclass-initializer = false
+
 [[package]]
 name = "ast-serialize"
 version = "0.13.1"
@@ -105,7 +108,7 @@ dependencies = [
 
 [[package]]
 name = "dictconfig-handler"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "dataclass-initializer" },
