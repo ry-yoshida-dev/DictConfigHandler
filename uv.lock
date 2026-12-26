@@ -98,7 +98,7 @@ wheels = [
 [[package]]
 name = "dataclass-initializer"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main#098d2020553ee63033df2eb523317ad6cd03c73c" }
+source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main#2d80f056935ae545f61230bdefd7dbf47382bf65" }
 dependencies = [
     { name = "omegaconf" },
 ]
