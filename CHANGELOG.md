@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- `PresetCatalog.load_file` raises a `ValueError` naming the file when it is not valid YAML or not in UTF-8, where the error
+  of PyYAML came through.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
