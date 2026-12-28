@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-29
+
 ### Fixed
 
 - `PresetCatalog.load_file` raises a `ValueError` naming the file when it is not valid YAML or not in UTF-8, where the error
