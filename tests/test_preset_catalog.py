@@ -117,6 +117,8 @@ class TestLoadFile:
             ("detector: 1", TypeError),
             ("detector: {backend: detr}", ValueError),
             ("detector: {backend: detr, weights: a, unknown: 1}", ValueError),
+            ("detector: {backend: detr", ValueError),
+            ("detector: 1\ndetector: 2", ValueError),
         ],
     )
     def test_invalid_file_raises_an_error_naming_it(

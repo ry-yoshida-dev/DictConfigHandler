@@ -20,6 +20,7 @@ classifiers = [
 ]
 dependencies = [
     "omegaconf>=2.0",
+    "pyyaml>=5.1",
     "dataclass-initializer>=0.2",
 ]
 
@@ -35,6 +36,7 @@ dev = [
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
+    "types-pyyaml>=6.0",
 ]
 
 [tool.uv]

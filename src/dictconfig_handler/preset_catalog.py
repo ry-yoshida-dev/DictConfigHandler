@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import ClassVar, Generic, TypeVar
 
 from omegaconf import DictConfig, OmegaConf
+from yaml import YAMLError
 
 from .handler import DictConfigHandler
 
@@ -122,7 +123,7 @@ class PresetCatalog(Generic[SettingsT]):
         TypeError
             If the file or the section is not a mapping, or a field has the wrong type.
         ValueError
-            If a field is unknown, missing, or invalid.
+            If the file is not YAML in UTF-8, or a field is unknown, missing, or invalid.
         """
         return self._build(path)
 
@@ -138,7 +139,10 @@ class PresetCatalog(Generic[SettingsT]):
                 yield path.removesuffix(self.SUFFIX)
 
     def _build(self, source: Traversable) -> SettingsT:
-        cfg = OmegaConf.create(source.read_text(encoding="utf-8"))
+        try:
+            cfg = OmegaConf.create(source.read_text(encoding="utf-8"))
+        except (YAMLError, UnicodeDecodeError) as error:
+            raise ValueError(f"{source} is not YAML in UTF-8: {error}") from error
         if not isinstance(cfg, DictConfig):
             raise TypeError(f"{source} must hold a mapping, got a list.")
         try:
