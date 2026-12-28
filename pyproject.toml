@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dictconfig-handler"
-version = "0.3.0"
+version = "0.3.1"
 description = "Utility for handling OmegaConf DictConfig and building dataclasses from config sections."
 readme = "README.md"
 license = { text = "MIT" }
